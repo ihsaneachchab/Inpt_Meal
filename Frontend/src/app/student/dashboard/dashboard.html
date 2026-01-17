@@ -1,0 +1,101 @@
+<div class="dashboard">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <h1>Meal INPT</h1>
+      <span class="role-badge">Étudiant</span>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/student/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <span class="icon">🏠</span>
+        Tableau de bord
+      </a>
+      <a routerLink="/student/meals" routerLinkActive="active">
+        <span class="icon">🍽️</span>
+        Mes repas
+      </a>
+      <a routerLink="/student/reclamations" routerLinkActive="active">
+        <span class="icon">📝</span>
+        Réclamations
+      </a>
+      <button class="logout-btn" (click)="logout()">
+        <span class="icon">🚪</span>
+        Déconnexion
+      </button>
+    </div>
+  </nav>
+  
+  <main class="content">
+    <header class="page-header">
+      <div>
+        <h2>Bienvenue, {{ user?.fullName || 'Étudiant' }}</h2>
+        <p class="subtitle">{{ user?.email }}</p>
+      </div>
+      <div class="verification-status" *ngIf="user && !user.verified">
+        <span class="warning-badge">⚠️ Email non vérifié</span>
+      </div>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🍽️</div>
+        <div class="stat-content">
+          <h3>Repas du jour</h3>
+          <p class="stat-value">Disponible</p>
+          <a routerLink="/student/meals" class="stat-link">Voir le menu →</a>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-content">
+          <h3>Mes réservations</h3>
+          <p class="stat-value">0</p>
+          <a routerLink="/student/meals" class="stat-link">Réserver →</a>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📝</div>
+        <div class="stat-content">
+          <h3>Réclamations</h3>
+          <p class="stat-value">0 en attente</p>
+          <a routerLink="/student/reclamations" class="stat-link">Voir tout →</a>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-content">
+          <h3>Historique</h3>
+          <p class="stat-value">0 repas</p>
+          <a routerLink="/student/meals" class="stat-link">Consulter →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <h3>Actions rapides</h3>
+      <div class="actions-grid">
+        <button class="action-btn primary">
+          <span class="action-icon">➕</span>
+          <span>Réserver un repas</span>
+        </button>
+        <button class="action-btn">
+          <span class="action-icon">📋</span>
+          <span>Voir le menu</span>
+        </button>
+        <button class="action-btn">
+          <span class="action-icon">✍️</span>
+          <span>Nouvelle réclamation</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="recent-activity">
+      <h3>Activité récente</h3>
+      <div class="activity-card empty">
+        <p>Aucune activité récente</p>
+      </div>
+    </div>
+  </main>
+</div>
